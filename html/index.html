@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduAdmin - School Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-300">
+
+<div x-data="app()" :class="{ 'dark': darkMode }" class="flex h-screen">
+
+<!-- Sidebar -->
+<aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" 
+       class="fixed inset-y-0 left-0 z-50 w-64 bg-gray-800 text-white shadow-2xl transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:z-auto">
+  <div class="flex items-center justify-between p-6 border-b border-gray-700">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center text-xl font-bold">E</div>
+      <h1 class="text-2xl font-bold">EduAdmin</h1>
+    </div>
+    <!-- Mobil uchun sidebar yopish tugmasi -->
+    <button @click="sidebarOpen = false" class="lg:hidden text-white">
+      <i class="fas fa-times text-2xl"></i>
+    </button>
+  </div>
+
+  <nav class="p-4 space-y-2">
+    <button @click="currentPage='dashboard'; sidebarOpen=false" 
+            :class="currentPage==='dashboard' ? 'bg-gradient-to-r from-purple-600 to-pink-600' : 'hover:bg-gray-700'"
+            class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-300">
+      <i class="fas fa-tachometer-alt"></i> <span>Dashboard</span>
+    </button>
+    <button @click="currentPage='teachers'; sidebarOpen=false" 
+            :class="currentPage==='teachers' ? 'bg-gradient-to-r from-purple-600 to-pink-600' : 'hover:bg-gray-700'"
+            class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-300">
+      <i class="fas fa-chalkboard-teacher"></i> <span>Teachers</span>
+    </button>
+    <button @click="currentPage='students'; sidebarOpen=false" 
+            :class="currentPage==='students' ? 'bg-gradient-to-r from-purple-600 to-pink-600' : 'hover:bg-gray-700'"
+            class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-300">
+      <i class="fas fa-user-graduate"></i> <span>Students</span>
+    </button>
+  </nav>
+</aside>
+
+<!-- Main Content -->
+<div class="flex-1 flex flex-col">
+  <!-- Header -->
+  <header class="bg-gray-900 shadow-lg border-b border-gray-700">
+    <div class="flex items-center justify-between px-6 py-4">
+      <!-- Mobil uchun MENU tugmasi (EduAdmin yonida) -->
+      <button @click="sidebarOpen = true" class="lg:hidden text-white">
+        <i class="fas fa-bars text-2xl"></i>
+      </button>
+
+      <h2 class="text-2xl font-bold text-white">School Management System</h2>
+
+      <!-- Dark mode tugmasi -->
+      <button @click="darkMode = !darkMode" class="p-3 rounded-lg hover:bg-gray-800 transition text-white">
+        <i x-show="!darkMode" class="fas fa-moon"></i>
+        <i x-show="darkMode" class="fas fa-sun"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col">
+
+
+    <!-- Content -->
+    <main class="flex-1 p-6 overflow-y-auto">
+
+   <!-- Dashboard -->
+<div x-show="currentPage === 'dashboard'" x-cloak>
+  <h3 class="text-2xl font-bold mb-8 text-white">Dashboard Overview</h3>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+    <div class="bg-gray-800/80 backdrop-blur-sm border border-gray-700 p-6 rounded-2xl shadow-2xl">
+      <p class="text-gray-400 text-sm">Total Teachers</p>
+      <p class="text-5xl font-bold mt-3">38</p>
+    </div>
+    <div class="bg-gray-800/80 backdrop-blur-sm border border-gray-700 p-6 rounded-2xl shadow-2xl">
+      <p class="text-gray-400 text-sm">Total Students</p>
+      <p class="text-5xl font-bold mt-3">60</p>
+    </div>
+    <div class="bg-gray-800/80 backdrop-blur-sm border border-gray-700 p-6 rounded-2xl shadow-2xl">
+      <p class="text-gray-400 text-sm">Avg Teacher Rating</p>
+      <p class="text-5xl font-bold mt-3 text-yellow-400">4.3 ★</p>
+    </div>
+    <div class="bg-gray-800/80 backdrop-blur-sm border border-gray-700 p-6 rounded-2xl shadow-2xl">
+      <p class="text-gray-400 text-sm">Avg Student Rating</p>
+      <p class="text-5xl font-bold mt-3 text-green-400">3.7 ↑</p>
+    </div>
+  </div>
+
+  <!-- Quick Actions + Recent Activity -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    
+    <!-- Quick Actions -->
+    <div class="bg-gray-800/80 backdrop-blur-sm border border-gray-700 p-8 rounded-3xl shadow-2xl">
+      <h4 class="text-xl font-bold mb-8 text-purple-400">Quick Actions</h4>
+      <div class="space-y-6">
+        <button @click="currentPage='teachers'; sidebarOpen=false" 
+                class="w-full text-left p-6 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-2xl transition-all duration-300 shadow-lg flex items-center gap-5 group">
+          <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition">
+            <i class="fas fa-chalkboard-teacher text-xl"></i>
+          </div>
+          <div>
+            <div class="font-bold text-lg">Manage Teachers</div>
+            <div class="text-sm opacity-90">View and manage all teachers</div>
+          </div>
+        </button>
+
+        <button @click="currentPage='students'; sidebarOpen=false" 
+                class="w-full text-left p-6 bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white rounded-2xl transition-all duration-300 shadow-lg flex items-center gap-5 group">
+          <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition">
+            <i class="fas fa-user-graduate text-xl"></i>
+          </div>
+          <div>
+            <div class="font-bold text-lg">Manage Students</div>
+            <div class="text-sm opacity-90">View and manage all students</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="bg-gray-800/80 backdrop-blur-sm border border-gray-700 p-8 rounded-3xl shadow-2xl">
+      <h4 class="text-xl font-bold mb-8 text-purple-400">Recent Activity</h4>
+      <ul class="space-y-6">
+        <li class="flex items-start gap-4">
+          <div class="w-3 h-3 bg-blue-500 rounded-full mt-2"></div>
+          <div>
+            <p class="font-semibold">New teacher added</p>
+            <p class="text-sm text-gray-400">2 hours ago</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-4">
+          <div class="w-3 h-3 bg-green-500 rounded-full mt-2"></div>
+          <div>
+            <p class="font-semibold">Student ratings updated</p>
+            <p class="text-sm text-gray-400">5 hours ago</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-4">
+          <div class="w-3 h-3 bg-purple-500 rounded-full mt-2"></div>
+          <div>
+            <p class="font-semibold">New students enrolled</p>
+            <p class="text-sm text-gray-400">1 day ago</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+      <!-- Teachers Page -->
+      <div x-show="currentPage === 'teachers'" x-cloak>
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-2xl font-bold">Teachers</h3>
+          <button class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl shadow-lg hover:shadow-xl transition">
+            + Add Teacher
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <template x-for="t in teachers" :key="t.id">
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500">
+              <div class="h-32 "></div>
+              <div class="p-6 -mt-12 text-center">
+                <div class="w-24 h-24 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 text-white text-3xl font-bold rounded-full flex items-center justify-center shadow-2xl border-4 border-gray-800">
+                  <span x-text="t.initials"></span>
+                </div>
+                <h4 class="mt-4 text-xl font-bold" x-text="t.name"></h4>
+                <p class="text-purple-400" x-text="t.subject"></p>
+                <p class="mt-2 text-yellow-400 text-lg">
+                  <i class="fas fa-star"></i> <span x-text="t.rating"></span>
+                </p>
+                <p class="text-gray-400 text-sm" x-text="t.exp + ' y experience'"></p>
+                <div class="mt-4 space-y-2 text-sm">
+                  <p class="text-cyan-400" x-text="t.phone"></p>
+                  <p class="text-green-400" x-text="t.email"></p>
+                </div>
+                <div class="flex justify-center gap-3 mt-6">
+                  <button class="px-5 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition duration-300">
+                    <i class="fas fa-edit"></i> Edit
+                  </button>
+                  <button class="px-5 py-2 bg-red-600 hover:bg-red-700 rounded-lg transition duration-300">
+                    <i class="fas fa-trash"></i> Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- Students Page -->
+      <div x-show="currentPage === 'students'" x-cloak>
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-2xl font-bold">Students</h3>
+          <button class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl shadow-lg hover:shadow-xl transition">
+            + Add Student
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <template x-for="s in students" :key="s.id">
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500">
+              <div class="h-32 "></div>
+              <div class="p-6 -mt-12 text-center">
+                <div class="w-24 h-24 mx-auto bg-gradient-to-br from-indigo-500 to-purple-500 text-white text-3xl font-bold rounded-full flex items-center justify-center shadow-2xl border-4 border-gray-800 ring-4 ring-purple-500 ring-opacity-50">
+                  <span x-text="s.initials"></span>
+                </div>
+                <h4 class="mt-4 text-xl font-bold" x-text="s.name"></h4>
+                <p class="text-cyan-400 text-sm">
+                  <span class="px-3 py-1 bg-blue-600 rounded-full" x-text="s.grade"></span> <span x-text="s.age + 'y'"></span>
+                </p>
+                <div class="mt-4">
+                  <div class="w-full bg-gray-700 rounded-full h-3">
+                    <div class="bg-gradient-to-r from-yellow-400 to-orange-500 h-3 rounded-full transition-all duration-1000" :style="{ width: s.progress + '%' }"></div>
+                  </div>
+                  <p class="mt-2 text-yellow-400">
+                    <i class="fas fa-star"></i> <span x-text="s.rating"></span> • <span x-text="s.progress"></span>%
+                  </p>
+                </div>
+                <div class="mt-4 space-y-2 text-sm">
+                  <p class="text-cyan-400" x-text="s.phone"></p>
+                  <p class="text-green-400" x-text="s.email"></p>
+                </div>
+                <div class="flex justify-center gap-3 mt-6">
+                  <button class="px-5 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition duration-300">
+                    <i class="fas fa-edit"></i> Edit
+                  </button>
+                  <button class="px-5 py-2 bg-red-600 hover:bg-red-700 rounded-lg transition duration-300">
+                    <i class="fas fa-trash"></i> Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
